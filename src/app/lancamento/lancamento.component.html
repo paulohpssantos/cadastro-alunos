@@ -1,0 +1,60 @@
+<p>lancamento works!</p>
+<h2>Lançamento de Notas e Faltas</h2>
+
+<!-- Seleção de disciplina -->
+<select #seletorDisciplina (change)="selecionarDisciplina(seletorDisciplina.value)">
+  <option value="">Selecione uma disciplina</option>
+
+  <option *ngFor="let disc of listaDisciplinas" [value]="disc.id">
+    {{ disc.nome }}
+  </option>
+</select>
+
+<br><br>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Aluno</th>
+      <th>Nota 1º Bim</th>
+      <th>Faltas 1º Bim</th>
+      <th>Nota 2º Bim</th>
+      <th>Faltas 2º Bim</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let lanc of listaLancamentos">
+
+      <td>{{ lanc.aluno.nome }}</td>
+
+      <td>
+        <input type="number" [(ngModel)]="lanc.notas.bimestre1">
+      </td>
+
+      <td>
+        <input type="number"
+               #faltas1
+               (change)="lanc.faltas.bimestre1 = gerarFaltas(faltas1.value)">
+      </td>
+
+      <td>
+        <input type="number" [(ngModel)]="lanc.notas.bimestre2">
+      </td>
+
+      <td>
+        <input type="number"
+               #faltas2
+               (change)="lanc.faltas.bimestre2 = gerarFaltas(faltas2.value)">
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+
+<br>
+
+<button (click)="salvar()">Salvar</button>
+
+<button (click)="irParaAluno()">Ir para Aluno</button>
+<button (click)="irParaProfessor()">Ir para Professor</button>

@@ -4,52 +4,68 @@
         #form="ngForm" style="margin-bottom: 20px">
     <div>
         <label>Ra:</label>
-        <input type="text" 
-            [(ngModel)]="novoAluno.ra"
-            name="ra" required />
+        <input type="text" [(ngModel)]="novoAluno.ra" name="ra" required />
     </div>
+
     <div>
         <label>Nome:</label>
-        <input type="text" 
-            [(ngModel)]="novoAluno.nome"
-            name="nome" required />
+        <input type="text" [(ngModel)]="novoAluno.nome" name="nome" required />
     </div>
+
     <div>
         <label>Dt. Nascimento:</label>
-        <input type="text" 
-            [(ngModel)]="novoAluno.dtNascimento"
-            name="dtNascimento" required />
+        <input type="text" [(ngModel)]="novoAluno.dtNascimento" name="dtNascimento" required />
     </div>
+
     <div>
         <label>Curso:</label>
-        <input type="text" 
-            [(ngModel)]="novoAluno.curso"
-            name="curso" required />
+        <input type="text" [(ngModel)]="novoAluno.curso" name="curso" required />
     </div>
+    <div>
+        <label>Cpf:</label>
+        <input type="text" [(ngModel)]="novoAluno.cpf" name="cpf" required />
+    </div>
+        <div>
+        <label>Ano ingresso:</label>
+        <input type="text" [(ngModel)]="novoAluno.anoIngreso" name="anoIngreso" required />
+    </div>
+    <div>
+        <label>Periodo atual:</label>
+        <input type="text" [(ngModel)]="novoAluno.periodoAtual" name="periodoAtual" required />
+    </div>
+
     <button type="submit" [disabled]="form.invalid">Cadastrar</button>
 </form>
 
 <h3>Alunos Cadastrados</h3>
-<table [cellPadding]="5" style="border-collapse: collapse; 
-    border: 1px solid black;">
+
+<table cellpadding="5" style="border-collapse: collapse; border: 1px solid black;">
     <thead>
         <tr>
             <th>RA</th>
             <th>Nome</th>
             <th>Data de Nascimento</th>
             <th>Curso</th>
+            <th>Cpf</th>
+            <th>Ano de ingresso</th>
+            <th>Periodo Atual</th>
         </tr>
     </thead>
+
     <tbody>
         <tr *ngFor="let aluno of listaAlunos">
             <td>{{ aluno.ra }}</td>
             <td>{{ aluno.nome }}</td>
             <td>{{ aluno.dtNascimento }}</td>
             <td>{{ aluno.curso }}</td>
-        </tr>  
-          
+            <td>{{ aluno.cpf }}</td>
+            <td>{{ aluno.anoIngreso }}</td>
+            <td>{{ aluno.periodoAtual }}</td>
+        </tr>
     </tbody>
 </table>
 
+<br />
 
-
+<button (click)="irParaDisciplina()">Ir para cadastro de disciplinas</button>
+<button (click)="irParaProfessor()">Ir para cadastro de professores</button>

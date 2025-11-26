@@ -1,0 +1,72 @@
+<h2>Cadastro de Disciplinas</h2>
+
+<form (ngSubmit)="adicionarDisciplina()" 
+      #form="ngForm" style="margin-bottom: 20px">
+
+    <div>
+        <label>Código:</label>
+        <input type="number"
+               [(ngModel)]="novaDisciplina.codigo"
+               name="codigo"
+               required />
+    </div>
+
+    <div>
+        <label>Nome:</label>
+        <input type="text"
+               [(ngModel)]="novaDisciplina.nome"
+               name="nome"
+               required />
+    </div>
+
+    <div>
+        <label>Professor:</label>
+        <select [(ngModel)]="novaDisciplina.professor"
+                name="professor"
+                required>
+            <option *ngFor="let p of listaProfessores" [ngValue]="p">
+                {{ p.nome }}
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label>Curso:</label>
+        <input type="text"
+               [(ngModel)]="novaDisciplina.curso"
+               name="curso"
+               required />
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">
+        Cadastrar
+    </button>
+
+</form>
+
+<h3>Disciplinas Cadastradas</h3>
+
+<table [cellPadding]="5" style="border-collapse: collapse; border: 1px solid black;">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Professor</th>
+            <th>Curso</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let d of listaDisciplinas">
+            <td>{{ d.codigo }}</td>
+            <td>{{ d.nome }}</td>
+            <td>{{ d.professor.nome }}</td>
+            <td>{{ d.curso }}</td>
+        </tr>
+    </tbody> 
+
+    <button (click)="irParaAluno()">Ir para Aluno</button>
+    <button (click)="irParaProfessor()">Ir para Professor</button>
+    <button (click)="irParaLancamento()">Ir para lançamento</button>
+
+</table>
