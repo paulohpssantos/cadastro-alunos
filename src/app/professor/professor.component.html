@@ -1,0 +1,56 @@
+<h2>Cadastro de Professores</h2>
+
+<form (ngSubmit)="adicionarProfessor()" 
+      #form="ngForm" style="margin-bottom: 20px">
+
+    <div>
+    <label>Nome:</label>
+    <input type="text" [(ngModel)]="novoProfessor.nome" name="nome" required />
+</div>
+
+<div>
+    <label>Matrícula:</label>
+    <input type="number" [(ngModel)]="novoProfessor.matricula" name="matricula" required />
+</div>
+
+<div>
+    <label>CPF:</label>
+    <input type="text" [(ngModel)]="novoProfessor.cpf" name="cpf" required />
+</div>
+
+<div>
+    <label>Data Admissão:</label>
+    <input type="text" [(ngModel)]="novoProfessor.dtAdmissao" name="dtAdmissao" required />
+</div>
+
+
+    <button type="submit" [disabled]="form.invalid">
+        Cadastrar
+    </button>
+
+</form>
+
+<h3>Professores Cadastrados</h3>
+
+<table [cellPadding]="5" style="border-collapse: collapse; border: 1px solid black;">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Matrícula</th>
+            <th>CPF</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let p of listaProfessores">
+            <td>{{ p.nome }}</td>
+            <td>{{ p.matricula }}</td>
+            <td>{{ p.cpf }}</td>
+            <td>{{ p.dtAdmissao }}</td>
+        </tr>
+    </tbody>
+
+    <button (click)='irParaDisciplina()'>Ir para Disciplina</button>
+    <button (click)='irParaAluno()'>Ir para Aluno</button>
+
+</table>
